@@ -47,7 +47,7 @@ class Player:
         await self.kahoot.send_packet(
             RespondPacket(self.kahoot.game_pin, choice, question)
         )
-        print(f"[{self.username}] sent {choice}")
+        print(f"{self.device} sent {choice}")
 
 
 async def temp_input(player):
