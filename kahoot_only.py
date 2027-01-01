@@ -14,7 +14,12 @@ class Player:
     def __init__(self, device):
         self.device = device
         self.kahoot = KahootClient()
+        self.question = None
+        self.num_choices = 0
+        
         self.kahoot.on("connect", self.on_connect)
+        self.kahoot.on("question_start", self.on_question_start)
+        self.kahoot.on("question_end", self.on_question_end)
 
     async def on_connect(self, _):
         print(f"{self.device} connected")
